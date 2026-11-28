@@ -5,8 +5,9 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { motion } from 'framer-motion'
-import { Calendar, Clock, User, Mail, Phone, Loader2, CheckCircle } from 'lucide-react'
+import { Calendar, Clock, Loader2, CheckCircle } from 'lucide-react'
 import toast from 'react-hot-toast'
+import { contactServiceOptions } from '@/lib/contactOptions'
 
 const appointmentSchema = z.object({
   name: z.string().min(2, 'Name must be at least 2 characters'),
@@ -21,10 +22,20 @@ const appointmentSchema = z.object({
 type AppointmentFormData = z.infer<typeof appointmentSchema>
 
 const timeSlots = [
-  '09:00 AM', '10:00 AM', '11:00 AM', '12:00 PM',
-  '01:00 PM', '02:00 PM', '03:00 PM', '04:00 PM',
-  '05:00 PM', '06:00 PM'
+  '09:00 AM',
+  '10:00 AM',
+  '11:00 AM',
+  '12:00 PM',
+  '01:00 PM',
+  '02:00 PM',
+  '03:00 PM',
+  '04:00 PM',
+  '05:00 PM',
+  '06:00 PM',
 ]
+
+const fieldClass =
+  'w-full px-4 py-3 bg-mist border border-ink/10 rounded-md text-ink placeholder:text-ink-mute/70 focus:outline-none focus:ring-2 focus:ring-teal/40'
 
 export default function AppointmentBooking() {
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -41,7 +52,6 @@ export default function AppointmentBooking() {
   const onSubmit = async (data: AppointmentFormData) => {
     setIsSubmitting(true)
     try {
-      // Submit appointment request
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -62,7 +72,7 @@ export default function AppointmentBooking() {
       } else {
         throw new Error('Failed to submit appointment')
       }
-    } catch (error) {
+    } catch {
       toast.error('Failed to submit appointment. Please try again.')
     } finally {
       setIsSubmitting(false)
@@ -72,24 +82,16 @@ export default function AppointmentBooking() {
   if (isSubmitted) {
     return (
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
+        initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="glass-strong rounded-2xl p-12 text-center"
+        className="bg-white border border-ink/10 rounded-md p-10 text-center"
       >
-        <motion.div
-          initial={{ scale: 0 }}
-          animate={{ scale: 1 }}
-          transition={{ delay: 0.2, type: 'spring' }}
-          className="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6"
-        >
-          <CheckCircle className="w-12 h-12 text-white" />
-        </motion.div>
-        <h3 className="text-2xl font-bold mb-4 gradient-text">Appointment Requested!</h3>
-        <p className="text-white/70 mb-6">
-          We've received your appointment request and will confirm shortly.
-        </p>
-        <p className="text-neon-blue text-sm">
-          You'll receive a confirmation email and call from us soon.
+        <div className="w-16 h-16 bg-teal/15 text-teal rounded-full flex items-center justify-center mx-auto mb-5">
+          <CheckCircle className="w-8 h-8" />
+        </div>
+        <h3 className="font-display text-2xl font-bold mb-3 text-ink">Appointment requested</h3>
+        <p className="text-ink-mute">
+          We received your request and will confirm by phone or email shortly.
         </p>
       </motion.div>
     )
@@ -97,149 +99,117 @@ export default function AppointmentBooking() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: -30 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.6 }}
-      className="glass-strong rounded-2xl p-8"
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.55 }}
+      className="bg-white border border-ink/10 rounded-md p-6 md:p-8"
     >
-      <div className="flex items-center space-x-3 mb-6">
-        <div className="w-12 h-12 bg-gradient-to-br from-neon-purple to-pink-500 rounded-xl flex items-center justify-center">
-          <Calendar className="w-6 h-6 text-white" />
+      <div className="flex items-center gap-3 mb-6">
+        <div className="w-11 h-11 bg-teal/10 text-teal rounded-md flex items-center justify-center">
+          <Calendar className="w-5 h-5" />
         </div>
         <div>
-          <h2 className="text-3xl font-bold gradient-text">Book Free Appointment</h2>
-          <p className="text-white/60 text-sm">Schedule your consultation today</p>
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-ink">
+            Book a free appointment
+          </h2>
+          <p className="text-ink-mute text-sm">Mon–Fri, 9:00 AM – 6:00 PM IST</p>
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-        <div className="grid md:grid-cols-2 gap-6">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+        <div className="grid md:grid-cols-2 gap-5">
           <div>
-            <label className="block text-white/80 mb-2 flex items-center space-x-2">
-              <User className="w-4 h-4" />
-              <span>Name *</span>
-            </label>
-            <input
-              {...register('name')}
-              type="text"
-              className="w-full px-4 py-3 glass rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-neon-blue"
-              placeholder="Your Name"
-            />
-            {errors.name && <p className="text-red-400 text-sm mt-1">{errors.name.message}</p>}
+            <label className="block text-ink-soft mb-2 text-sm font-medium">Name *</label>
+            <input {...register('name')} type="text" className={fieldClass} placeholder="Your name" />
+            {errors.name && <p className="text-red-600 text-sm mt-1">{errors.name.message}</p>}
           </div>
           <div>
-            <label className="block text-white/80 mb-2 flex items-center space-x-2">
-              <Mail className="w-4 h-4" />
-              <span>Email *</span>
-            </label>
+            <label className="block text-ink-soft mb-2 text-sm font-medium">Email *</label>
             <input
               {...register('email')}
               type="email"
-              className="w-full px-4 py-3 glass rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-neon-blue"
-              placeholder="your@email.com"
+              className={fieldClass}
+              placeholder="you@company.com"
             />
-            {errors.email && <p className="text-red-400 text-sm mt-1">{errors.email.message}</p>}
+            {errors.email && <p className="text-red-600 text-sm mt-1">{errors.email.message}</p>}
           </div>
         </div>
 
         <div>
-          <label className="block text-white/80 mb-2 flex items-center space-x-2">
-            <Phone className="w-4 h-4" />
-            <span>Phone *</span>
-          </label>
+          <label className="block text-ink-soft mb-2 text-sm font-medium">Phone *</label>
           <input
             {...register('phone')}
             type="tel"
-            className="w-full px-4 py-3 glass rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-neon-blue"
-              placeholder="+91 9234578836"
+            className={fieldClass}
+            placeholder="+91 9234578836"
           />
-          {errors.phone && <p className="text-red-400 text-sm mt-1">{errors.phone.message}</p>}
+          {errors.phone && <p className="text-red-600 text-sm mt-1">{errors.phone.message}</p>}
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid md:grid-cols-2 gap-5">
           <div>
-            <label className="block text-white/80 mb-2 flex items-center space-x-2">
-              <Calendar className="w-4 h-4" />
-              <span>Preferred Date *</span>
-            </label>
+            <label className="block text-ink-soft mb-2 text-sm font-medium">Preferred date *</label>
             <input
               {...register('date')}
               type="date"
               min={new Date().toISOString().split('T')[0]}
-              className="w-full px-4 py-3 glass rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-neon-blue"
+              className={fieldClass}
             />
-            {errors.date && <p className="text-red-400 text-sm mt-1">{errors.date.message}</p>}
+            {errors.date && <p className="text-red-600 text-sm mt-1">{errors.date.message}</p>}
           </div>
           <div>
-            <label className="block text-white/80 mb-2 flex items-center space-x-2">
-              <Clock className="w-4 h-4" />
-              <span>Preferred Time *</span>
-            </label>
-            <select
-              {...register('time')}
-              className="w-full px-4 py-3 glass rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-neon-blue"
-            >
+            <label className="block text-ink-soft mb-2 text-sm font-medium">Preferred time *</label>
+            <select {...register('time')} className={fieldClass}>
               <option value="">Select time</option>
               {timeSlots.map((time) => (
-                <option key={time} value={time} className="bg-dark-surface">
+                <option key={time} value={time}>
                   {time}
                 </option>
               ))}
             </select>
-            {errors.time && <p className="text-red-400 text-sm mt-1">{errors.time.message}</p>}
+            {errors.time && <p className="text-red-600 text-sm mt-1">{errors.time.message}</p>}
           </div>
         </div>
 
         <div>
-          <label className="block text-white/80 mb-2">Service Interested In *</label>
-          <select
-            {...register('service')}
-            className="w-full px-4 py-3 glass rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-neon-blue"
-          >
+          <label className="block text-ink-soft mb-2 text-sm font-medium">Service *</label>
+          <select {...register('service')} className={fieldClass}>
             <option value="">Select a service</option>
-            <option value="website">Website Development</option>
-            <option value="mobile">Mobile App Development</option>
-            <option value="uiux">UI/UX Design</option>
-            <option value="ecommerce">E-commerce Solutions</option>
-            <option value="custom">Custom Software</option>
-            <option value="maintenance">Maintenance & Support</option>
-            <option value="consultation">General Consultation</option>
+            {contactServiceOptions.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
           </select>
-          {errors.service && <p className="text-red-400 text-sm mt-1">{errors.service.message}</p>}
+          {errors.service && <p className="text-red-600 text-sm mt-1">{errors.service.message}</p>}
         </div>
 
         <div>
-          <label className="block text-white/80 mb-2">Additional Message</label>
+          <label className="block text-ink-soft mb-2 text-sm font-medium">Additional message</label>
           <textarea
             {...register('message')}
             rows={4}
-            className="w-full px-4 py-3 glass rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-neon-blue resize-none"
-            placeholder="Tell us about your project or any specific requirements..."
+            className={`${fieldClass} resize-none`}
+            placeholder="Tell us briefly what you need..."
           />
         </div>
 
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full btn-primary flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed relative overflow-hidden group"
+          className="w-full btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isSubmitting ? (
             <>
-              <Loader2 className="w-5 h-5 animate-spin relative z-10" />
-              <span className="relative z-10">Submitting...</span>
+              <Loader2 className="w-5 h-5 animate-spin" />
+              Submitting...
             </>
           ) : (
             <>
-              <Calendar className="w-5 h-5 relative z-10" />
-              <span className="relative z-10">Book Appointment</span>
+              <Clock className="w-5 h-5" />
+              Book appointment
             </>
           )}
-          <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-neon-purple to-pink-500"
-            initial={{ x: '-100%' }}
-            whileHover={{ x: 0 }}
-            transition={{ duration: 0.3 }}
-          />
         </button>
       </form>
     </motion.div>

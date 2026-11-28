@@ -67,7 +67,7 @@ export default function SettingsPage() {
                 <label className="block text-white/80 mb-2">Email</label>
                 <input
                   type="email"
-                  defaultValue="info@shifadigital.com"
+                  defaultValue="info@shifadigitalsolution.in"
                   className="w-full px-4 py-3 glass rounded-lg text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-neon-blue"
                 />
               </div>

@@ -26,7 +26,7 @@ export default function Team() {
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
             Meet Our <span className="gradient-text">Team</span>
           </h2>
-          <p className="text-xl text-white/70 max-w-2xl mx-auto">
+          <p className="text-xl text-ink-mute max-w-2xl mx-auto">
             Passionate experts dedicated to your success
           </p>
         </motion.div>
@@ -42,16 +42,16 @@ export default function Team() {
               className="glass-strong rounded-2xl p-6 text-center"
             >
               <div className="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-neon-blue to-neon-purple rounded-full flex items-center justify-center">
-                <span className="text-4xl font-bold text-white">{member.name.charAt(0)}</span>
+                <span className="text-4xl font-bold text-ink">{member.name.charAt(0)}</span>
               </div>
-              <h3 className="text-xl font-bold mb-1 text-white">{member.name}</h3>
+              <h3 className="text-xl font-bold mb-1 text-ink">{member.name}</h3>
               <p className="text-neon-blue mb-4">{member.role}</p>
               <div className="flex justify-center space-x-4">
                 <a href="#" className="w-10 h-10 glass rounded-lg flex items-center justify-center hover:bg-neon-blue/20 transition-colors">
-                  <Linkedin className="w-5 h-5 text-white/60" />
+                  <Linkedin className="w-5 h-5 text-ink-mute" />
                 </a>
                 <a href="#" className="w-10 h-10 glass rounded-lg flex items-center justify-center hover:bg-neon-blue/20 transition-colors">
-                  <Twitter className="w-5 h-5 text-white/60" />
+                  <Twitter className="w-5 h-5 text-ink-mute" />
                 </a>
               </div>
             </motion.div>

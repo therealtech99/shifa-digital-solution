@@ -1,242 +1,192 @@
 'use client'
 
 import { motion } from 'framer-motion'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, CheckCircle } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, CheckCircle, ExternalLink } from 'lucide-react'
+import { getDisplayDomain, getProjectCta, type Project } from '@/lib/projects'
+import type { ServiceDef } from '@/lib/services'
 
-const serviceData: Record<string, {
-  title: string
-  description: string
-  features: string[]
-  techStack: string[]
-  benefits: string[]
-}> = {
-  'website-development': {
-    title: 'Website Development',
-    description: 'We create stunning, high-performance websites that drive results. Our custom web solutions are built with the latest technologies and best practices.',
-    features: [
-      'Custom Design & Development',
-      'Responsive Mobile-First Design',
-      'SEO Optimization',
-      'Fast Loading Times',
-      'Content Management System',
-      'E-commerce Integration',
-    ],
-    techStack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'MongoDB'],
-    benefits: [
-      'Increased Online Visibility',
-      'Better User Experience',
-      'Higher Conversion Rates',
-      'Scalable Architecture',
-    ],
-  },
-  'mobile-app-development': {
-    title: 'Mobile App Development',
-    description: 'Native and cross-platform mobile applications that deliver exceptional user experiences on iOS and Android devices.',
-    features: [
-      'iOS & Android Development',
-      'Cross-Platform Solutions',
-      'Native Performance',
-      'App Store Optimization',
-      'Push Notifications',
-      'Offline Capabilities',
-    ],
-    techStack: ['React Native', 'Flutter', 'Swift', 'Kotlin', 'Firebase'],
-    benefits: [
-      'Reach More Customers',
-      'Enhanced User Engagement',
-      'Brand Recognition',
-      'Revenue Opportunities',
-    ],
-  },
-  'ui-ux-design': {
-    title: 'UI/UX Design',
-    description: 'Beautiful, intuitive designs that enhance user experience and drive conversions through user-centered design principles.',
-    features: [
-      'User Research & Analysis',
-      'Wireframing & Prototyping',
-      'Visual Design',
-      'Design Systems',
-      'Usability Testing',
-      'Design Handoff',
-    ],
-    techStack: ['Figma', 'Adobe XD', 'Sketch', 'Principle', 'InVision'],
-    benefits: [
-      'Improved User Satisfaction',
-      'Higher Conversion Rates',
-      'Reduced Development Costs',
-      'Competitive Advantage',
-    ],
-  },
-  'ecommerce': {
-    title: 'E-commerce Solutions',
-    description: 'Complete online store solutions that drive sales with seamless shopping experiences and powerful management tools.',
-    features: [
-      'Product Catalog Management',
-      'Shopping Cart & Checkout',
-      'Payment Gateway Integration',
-      'Inventory Management',
-      'Order Tracking',
-      'Analytics & Reporting',
-    ],
-    techStack: ['Shopify', 'WooCommerce', 'Magento', 'Custom Solutions'],
-    benefits: [
-      '24/7 Sales Channel',
-      'Global Reach',
-      'Reduced Operating Costs',
-      'Data-Driven Insights',
-    ],
-  },
-  'custom-software': {
-    title: 'Custom Software Development',
-    description: 'Tailored software solutions designed specifically for your business needs, processes, and workflows.',
-    features: [
-      'Requirements Analysis',
-      'Custom Development',
-      'API Integration',
-      'Cloud Deployment',
-      'Scalable Architecture',
-      'Ongoing Support',
-    ],
-    techStack: ['Node.js', 'Python', 'Java', 'AWS', 'Docker', 'Kubernetes'],
-    benefits: [
-      'Streamlined Operations',
-      'Increased Efficiency',
-      'Competitive Edge',
-      'Future-Proof Solutions',
-    ],
-  },
-  'maintenance': {
-    title: 'Maintenance & Support',
-    description: 'Comprehensive maintenance and support services to keep your digital products running smoothly and securely.',
-    features: [
-      '24/7 Monitoring',
-      'Regular Updates',
-      'Security Patches',
-      'Performance Optimization',
-      'Bug Fixes',
-      'Technical Support',
-    ],
-    techStack: ['Monitoring Tools', 'CI/CD', 'Backup Systems'],
-    benefits: [
-      'Reduced Downtime',
-      'Enhanced Security',
-      'Peace of Mind',
-      'Cost Savings',
-    ],
-  },
+interface ServiceDetailProps {
+  service: ServiceDef
+  relatedProjects: Project[]
 }
 
-export default function ServiceDetail({ slug }: { slug: string }) {
-  const service = serviceData[slug] || serviceData['website-development']
-
+export default function ServiceDetail({ service, relatedProjects }: ServiceDetailProps) {
   return (
-    <div className="pt-32">
-      {/* Hero Section */}
-      <section className="section-padding bg-dark-surface">
+    <div className="bg-mist">
+      <section className="relative pt-32 pb-14 md:pt-40 md:pb-16 bg-mist-glow">
         <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-16"
-          >
-            <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              <span className="gradient-text">{service.title}</span>
-            </h1>
-            <p className="text-xl md:text-2xl text-white/70 max-w-3xl mx-auto">
-              {service.description}
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section className="section-padding bg-dark-bg">
-        <div className="container-custom">
-          <div className="grid md:grid-cols-2 gap-12">
-            <div>
-              <h2 className="text-4xl font-bold mb-8 gradient-text">What We Offer</h2>
-              <div className="space-y-4">
-                {service.features.map((feature, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="flex items-start space-x-4"
-                  >
-                    <CheckCircle className="w-6 h-6 text-neon-blue flex-shrink-0 mt-1" />
-                    <p className="text-white/80 text-lg">{feature}</p>
-                  </motion.div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <h2 className="text-4xl font-bold mb-8 gradient-text">Tech Stack</h2>
-              <div className="flex flex-wrap gap-3">
-                {service.techStack.map((tech, index) => (
-                  <motion.span
-                    key={index}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: index * 0.1 }}
-                    className="px-4 py-2 glass-strong rounded-lg text-white/80"
-                  >
-                    {tech}
-                  </motion.span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Benefits Section */}
-      <section className="section-padding bg-dark-surface">
-        <div className="container-custom">
-          <h2 className="text-4xl font-bold mb-12 text-center gradient-text">Key Benefits</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {service.benefits.map((benefit, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="glass-strong rounded-xl p-6 text-center"
-              >
-                <div className="w-12 h-12 bg-gradient-to-br from-neon-blue to-neon-purple rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle className="w-6 h-6 text-white" />
-                </div>
-                <p className="text-white font-semibold">{benefit}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="section-padding bg-dark-bg">
-        <div className="container-custom">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="glass-strong rounded-3xl p-12 text-center"
-          >
-            <h2 className="text-4xl font-bold mb-4 gradient-text">
-              Ready to Get Started?
-            </h2>
-            <p className="text-xl text-white/70 mb-8 max-w-2xl mx-auto">
-              Let's discuss how we can help you achieve your goals with our {service.title.toLowerCase()} services.
-            </p>
-            <Link
-              href="/contact"
-              className="btn-primary inline-flex items-center space-x-2"
+          <div className="max-w-3xl">
+            <motion.span
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="section-label"
             >
-              <span>Get a Free Quote</span>
-              <ArrowRight className="w-5 h-5" />
+              Service
+            </motion.span>
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.05, duration: 0.65 }}
+              className="font-display text-4xl md:text-6xl font-bold text-ink mt-4 mb-5 leading-tight"
+            >
+              {service.title}
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12, duration: 0.65 }}
+              className="text-lg md:text-xl text-ink-mute"
+            >
+              {service.description}
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.22, duration: 0.55 }}
+              className="mt-8 flex flex-wrap gap-3"
+            >
+              <Link href="/contact" className="btn-primary">
+                Get a quote
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              {relatedProjects.length > 0 && (
+                <a href="#proof" className="btn-secondary">
+                  See related work
+                </a>
+              )}
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding bg-white">
+        <div className="container-custom grid lg:grid-cols-2 gap-12 lg:gap-16">
+          <div>
+            <h2 className="font-display text-3xl font-bold text-ink mb-6">What we offer</h2>
+            <ul className="space-y-4">
+              {service.features.map((feature) => (
+                <li key={feature} className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-teal shrink-0 mt-0.5" />
+                  <span className="text-ink-soft text-lg">{feature}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="font-display text-3xl font-bold text-ink mb-6">Stack we use</h2>
+            <div className="flex flex-wrap gap-2 mb-10">
+              {service.techStack.map((tech) => (
+                <span
+                  key={tech}
+                  className="px-3 py-1.5 text-sm border border-ink/10 bg-mist text-ink-soft"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+            <h2 className="font-display text-3xl font-bold text-ink mb-6">Outcomes</h2>
+            <ul className="space-y-3">
+              {service.outcomes.map((outcome) => (
+                <li key={outcome} className="border-l-2 border-teal pl-4 text-ink-mute">
+                  {outcome}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {relatedProjects.length > 0 && (
+        <section id="proof" className="section-padding bg-mist">
+          <div className="container-custom">
+            <div className="mb-10 max-w-2xl">
+              <span className="section-label">Related work</span>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-ink mt-4">
+                Live proof for this service
+              </h2>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {relatedProjects.map((project, index) => {
+                const domain = getDisplayDomain(project.link)
+                return (
+                  <motion.a
+                    key={project.id}
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.06, duration: 0.55 }}
+                    className="group border border-ink/10 bg-white overflow-hidden card-hover-lift"
+                  >
+                    <div className="relative h-44 bg-mist overflow-hidden">
+                      {project.image ? (
+                        <Image
+                          src={project.image}
+                          alt={`${project.title} preview`}
+                          fill
+                          className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${
+                            project.category === 'Mobile App' ? 'object-center' : 'object-top'
+                          }`}
+                          sizes="(max-width: 768px) 100vw, 33vw"
+                        />
+                      ) : (
+                        <div
+                          className="absolute inset-0"
+                          style={{
+                            background: `linear-gradient(145deg, ${project.accent}, #F3F1EC)`,
+                          }}
+                        />
+                      )}
+                    </div>
+                    <div className="p-5">
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <span className="text-xs uppercase tracking-wider text-teal font-medium">
+                          {project.category}
+                          {domain ? ` · ${domain}` : ''}
+                        </span>
+                        <ArrowUpRight className="w-4 h-4 text-ink/25 group-hover:text-teal" />
+                      </div>
+                      <h3 className="font-display text-xl font-bold text-ink mb-1">{project.title}</h3>
+                      <p className="text-sm text-teal font-medium mb-3">{project.result}</p>
+                      <span className="inline-flex items-center gap-1.5 text-sm text-ink-soft">
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        {getProjectCta(project.link)}
+                      </span>
+                    </div>
+                  </motion.a>
+                )
+              })}
+            </div>
+            <div className="mt-8">
+              <Link href="/portfolio" className="text-teal font-semibold inline-flex items-center gap-2">
+                View all work
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="pb-24 md:pb-32">
+        <div className="container-custom">
+          <div className="bg-ink text-white p-8 md:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold mb-2">
+                Ready to start {service.title.toLowerCase()}?
+              </h2>
+              <p className="text-white/60 max-w-xl">
+                Share your requirement — we reply with scope options and a clear next step.
+              </p>
+            </div>
+            <Link href="/contact" className="btn-on-dark shrink-0">
+              Get a free quote
+              <ArrowRight className="w-4 h-4" />
             </Link>
-          </motion.div>
+          </div>
         </div>
       </section>
     </div>

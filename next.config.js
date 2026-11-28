@@ -2,15 +2,13 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: ['localhost', 'res.cloudinary.com', 'images.unsplash.com'],
     remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
+      { protocol: 'https', hostname: 'res.cloudinary.com' },
+      { protocol: 'https', hostname: 'images.unsplash.com' },
+      { protocol: 'https', hostname: 'play-lh.googleusercontent.com' },
+      { protocol: 'http', hostname: 'localhost' },
     ],
   },
-  // Removed env block - using process.env directly in code with fallbacks
 }
 
 module.exports = nextConfig

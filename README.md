@@ -5,14 +5,12 @@ A high-end, modern, service-based business website with advanced UI/UX, motion g
 ## 🚀 Features
 
 ### Public Website
-- ✨ Ultra-modern dark theme with neon accents (blue, purple, cyan)
-- 🎨 Advanced animations and micro-interactions
-- 📱 Fully responsive design
-- 🔍 SEO optimized
-- ⚡ Lightning-fast performance
-- 📞 **Call Now** button with phone: +92 345 788 36
-- 📅 **Book Free Appointment** feature
-- 💬 Floating action buttons (Call, WhatsApp, Appointment)
+- Mist / teal brand system with dark portfolio and home heroes
+- Motion on portfolio and selected home sections
+- Fully responsive design
+- SEO metadata on key public pages
+- Call, WhatsApp, and appointment booking
+- Floating action buttons (Call, WhatsApp, Appointment)
 
 ### Admin Panel
 - 🔐 Secure Firebase Authentication

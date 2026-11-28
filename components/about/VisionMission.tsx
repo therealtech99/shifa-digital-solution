@@ -2,46 +2,45 @@
 
 import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { Target, Eye } from 'lucide-react'
 
 export default function VisionMission() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
 
   return (
-    <section ref={ref} className="section-padding bg-dark-surface">
+    <section ref={ref} className="section-padding bg-white">
       <div className="container-custom">
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 gap-5">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className="glass-strong rounded-2xl p-8"
+            initial={{ opacity: 0, y: 24 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.65 }}
+            className="border border-ink/10 bg-mist p-8 md:p-10"
           >
-            <div className="w-16 h-16 bg-gradient-to-br from-neon-blue to-cyan-500 rounded-xl flex items-center justify-center mb-6">
-              <Target className="w-8 h-8 text-white" />
-            </div>
-            <h2 className="text-3xl font-bold mb-4 gradient-text">Our Mission</h2>
-            <p className="text-white/70 text-lg leading-relaxed">
-              To empower businesses worldwide with innovative digital solutions that drive growth, 
-              enhance user experiences, and create lasting value. We combine technical excellence 
-              with creative vision to deliver products that exceed expectations.
+            <span className="section-label">Mission</span>
+            <h2 className="font-display text-3xl font-bold text-ink mt-4 mb-4">
+              Software Indian SMEs can run every day.
+            </h2>
+            <p className="text-ink-mute text-lg leading-relaxed">
+              We design and ship websites, apps, and custom business systems that match how
+              shops, factories, schools, and service teams actually work — clear scope, live
+              links, and support after launch.
             </p>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.8 }}
-            className="glass-strong rounded-2xl p-8"
+            initial={{ opacity: 0, y: 24 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.08, duration: 0.65 }}
+            className="border border-ink/10 bg-mist p-8 md:p-10"
           >
-            <div className="w-16 h-16 bg-gradient-to-br from-neon-purple to-pink-500 rounded-xl flex items-center justify-center mb-6">
-              <Eye className="w-8 h-8 text-white" />
-            </div>
-            <h2 className="text-3xl font-bold mb-4 gradient-text">Our Vision</h2>
-            <p className="text-white/70 text-lg leading-relaxed">
-              To become the leading digital transformation partner globally, recognized for our 
-              commitment to innovation, quality, and client success. We envision a future where 
-              every business can leverage cutting-edge technology to achieve extraordinary results.
+            <span className="section-label">Approach</span>
+            <h2 className="font-display text-3xl font-bold text-ink mt-4 mb-4">
+              Proof over promises.
+            </h2>
+            <p className="text-ink-mute text-lg leading-relaxed">
+              We lead with work you can open — brand sites, catalogs, and a live Google Play
+              grocery app. Custom ERP or CRM is scoped only when the workflow is clear and
+              we can deliver a real system, not a brochure claim.
             </p>
           </motion.div>
         </div>

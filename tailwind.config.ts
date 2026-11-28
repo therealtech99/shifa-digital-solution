@@ -9,61 +9,71 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        ink: {
+          DEFAULT: '#12151A',
+          soft: '#2A3038',
+          mute: '#5C6570',
+        },
+        mist: {
+          DEFAULT: '#F3F1EC',
+          deep: '#E8E4DB',
+          haze: '#E7EEF2',
+        },
+        teal: {
+          DEFAULT: '#0F766E',
+          soft: '#14B8A6',
+          deep: '#115E59',
+        },
+        copper: {
+          DEFAULT: '#B45309',
+          soft: '#D97706',
+        },
+        // Keep legacy keys mapped so older pages don't break mid-migration
         primary: {
-          50: '#e6f1ff',
-          100: '#b3d9ff',
-          200: '#80c1ff',
-          300: '#4da9ff',
-          400: '#1a91ff',
-          500: '#0079e6',
-          600: '#0061b3',
-          700: '#004980',
-          800: '#00314d',
-          900: '#00191a',
+          50: '#f0fdfa',
+          100: '#ccfbf1',
+          200: '#99f6e4',
+          300: '#5eead4',
+          400: '#2dd4bf',
+          500: '#0F766E',
+          600: '#0d9488',
+          700: '#115E59',
+          800: '#134e4a',
+          900: '#042f2e',
         },
         neon: {
-          blue: '#00f0ff',
-          purple: '#b026ff',
-          cyan: '#00ffff',
-          pink: '#ff00ff',
+          blue: '#0F766E',
+          purple: '#115E59',
+          cyan: '#14B8A6',
+          pink: '#B45309',
         },
         dark: {
-          bg: '#0a0a0f',
-          surface: '#111118',
-          card: '#1a1a24',
+          bg: '#F3F1EC',
+          surface: '#FFFFFF',
+          card: '#FFFFFF',
         },
+      },
+      fontFamily: {
+        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-body)', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
-        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
-        'gradient-tech': 'linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%)',
+        'mist-glow':
+          'radial-gradient(ellipse at 20% 0%, rgba(15,118,110,0.12), transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(180,83,9,0.08), transparent 45%), linear-gradient(180deg, #F3F1EC 0%, #E7EEF2 100%)',
       },
       animation: {
-        'float': 'float 6s ease-in-out infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
-        'gradient': 'gradient 15s ease infinite',
-        'shimmer': 'shimmer 2s linear infinite',
+        'ken-burns': 'kenBurns 14s ease-in-out infinite alternate',
+        'fade-up': 'fadeUp 0.7s cubic-bezier(0.23, 1, 0.32, 1) both',
       },
       keyframes: {
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
+        kenBurns: {
+          '0%': { transform: 'scale(1) translate(0, 0)' },
+          '100%': { transform: 'scale(1.06) translate(-1.5%, -1%)' },
         },
-        glow: {
-          '0%': { boxShadow: '0 0 5px #00f0ff, 0 0 10px #00f0ff, 0 0 15px #00f0ff' },
-          '100%': { boxShadow: '0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 30px #00f0ff' },
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
-        gradient: {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '-1000px 0' },
-          '100%': { backgroundPosition: '1000px 0' },
-        },
-      },
-      backdropBlur: {
-        xs: '2px',
       },
     },
   },

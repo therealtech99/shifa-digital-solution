@@ -1,31 +1,47 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Syne, DM_Sans } from 'next/font/google'
 import './globals.css'
 import { Toaster } from 'react-hot-toast'
 import FloatingActionButtons from '@/components/common/FloatingActionButtons'
-import ParticleWrapper from '@/components/layout/ParticleWrapper'
 
-const inter = Inter({ subsets: ['latin'] })
+const display = Syne({
+  subsets: ['latin'],
+  variable: '--font-display',
+  weight: ['500', '600', '700', '800'],
+})
+
+const body = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-body',
+  weight: ['400', '500', '600', '700'],
+})
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://shifadigitalsolution.in'
 
 export const metadata: Metadata = {
-  title: 'SHIFA DIGITAL SOLUTION - Premium Digital Agency',
-  description: 'Building High-Performance Digital Products That Scale Your Business. Custom website development, mobile app development, UI/UX design, and digital transformation services.',
-  keywords: 'digital agency, web development, mobile app development, UI/UX design, software solutions, digital transformation',
+  title: {
+    default: 'Shifa Digital Solution | Websites, Apps & Custom Software',
+    template: '%s | Shifa Digital Solution',
+  },
+  description:
+    'Software that runs your business. Websites, Android apps, e-commerce, and custom systems for Indian SMEs — built by Shifa Digital Solution, Bangalore.',
+  keywords:
+    'digital agency Bangalore, website development, Android app development, e-commerce, custom software India',
   authors: [{ name: 'SHIFA DIGITAL SOLUTION' }],
   metadataBase: new URL(siteUrl),
   openGraph: {
-    title: 'SHIFA DIGITAL SOLUTION - Premium Digital Agency',
-    description: 'Building High-Performance Digital Products That Scale Your Business',
+    title: 'Shifa Digital Solution | Websites, Apps & Custom Software',
+    description:
+      'Software that runs your business. Websites, apps, and custom systems for Indian SMEs.',
     type: 'website',
     url: siteUrl,
     siteName: 'SHIFA DIGITAL SOLUTION',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'SHIFA DIGITAL SOLUTION - Premium Digital Agency',
-    description: 'Building High-Performance Digital Products That Scale Your Business',
+    title: 'Shifa Digital Solution | Websites, Apps & Custom Software',
+    description:
+      'Software that runs your business. Websites, apps, and custom systems for Indian SMEs.',
   },
   alternates: {
     canonical: siteUrl,
@@ -38,19 +54,17 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <ParticleWrapper />
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body className="font-sans bg-mist text-ink">
         {children}
         <FloatingActionButtons />
-        <Toaster 
+        <Toaster
           position="top-right"
           toastOptions={{
             style: {
-              background: '#1a1a24',
-              color: '#fff',
-              border: '1px solid rgba(0, 240, 255, 0.3)',
-              boxShadow: '0 8px 32px rgba(0, 240, 255, 0.2)',
+              background: '#FFFFFF',
+              color: '#12151A',
+              border: '1px solid rgba(18, 21, 26, 0.1)',
             },
           }}
         />
