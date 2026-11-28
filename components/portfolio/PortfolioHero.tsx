@@ -100,7 +100,13 @@ function Phone({
   )
 }
 
-export default function PortfolioHero() {
+interface PortfolioHeroProps {
+  /** Use on homepage — brand-first label, same work stage */
+  variant?: 'home' | 'portfolio'
+}
+
+export default function PortfolioHero({ variant = 'portfolio' }: PortfolioHeroProps) {
+  const isHome = variant === 'home'
   const stage = useRef<HTMLElement>(null)
   const reduce = useReducedMotion() ?? false
   const mx = useMotionValue(0)
@@ -136,29 +142,68 @@ export default function PortfolioHero() {
 
       <div className="container-custom relative z-10 grid items-center gap-8 pb-16 pt-24 lg:min-h-[100svh] lg:grid-cols-2 lg:grid-rows-[auto_auto] lg:gap-x-6 lg:gap-y-8 lg:pb-20 lg:pt-32">
         <div className="max-w-xl lg:col-start-1 lg:row-start-1">
-          <motion.span
-            initial={reduce ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="section-label text-teal-soft"
-          >
-            Selected work
-          </motion.span>
-
-          <h1 className="mt-5 font-display text-[3.1rem] font-bold leading-[0.92] tracking-tight sm:text-6xl lg:text-[5.2rem]">
-            {lines.map((line, i) => (
-              <span key={line.text} className="block overflow-hidden">
-                <motion.span
-                  className={`block ${line.mute ? 'text-white/45' : 'text-white'}`}
-                  initial={reduce ? false : { y: '112%' }}
-                  animate={{ y: '0%' }}
-                  transition={{ duration: 0.95, delay: 0.08 + i * 0.1, ease: EASE }}
-                >
-                  {line.text}
-                </motion.span>
-              </span>
-            ))}
-          </h1>
+          {isHome ? (
+            <>
+              <motion.span
+                initial={reduce ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: EASE }}
+                className="section-label text-teal-soft"
+              >
+                Selected work
+              </motion.span>
+              <h1 className="mt-5 font-display text-[2.6rem] font-bold leading-[0.95] tracking-tight sm:text-5xl lg:text-[4.4rem]">
+                <span className="block overflow-hidden">
+                  <motion.span
+                    className="block text-white"
+                    initial={reduce ? false : { y: '112%' }}
+                    animate={{ y: '0%' }}
+                    transition={{ duration: 0.95, delay: 0.08, ease: EASE }}
+                  >
+                    Shifa Digital
+                  </motion.span>
+                </span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    className="block text-white"
+                    initial={reduce ? false : { y: '112%' }}
+                    animate={{ y: '0%' }}
+                    transition={{ duration: 0.95, delay: 0.16, ease: EASE }}
+                  >
+                    Solution
+                  </motion.span>
+                </span>
+              </h1>
+              <p className="mt-4 font-display text-2xl sm:text-3xl font-semibold text-white/45 leading-tight">
+                Real projects. Live links.
+              </p>
+            </>
+          ) : (
+            <>
+              <motion.span
+                initial={reduce ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: EASE }}
+                className="section-label text-teal-soft"
+              >
+                Selected work
+              </motion.span>
+              <h1 className="mt-5 font-display text-[3.1rem] font-bold leading-[0.92] tracking-tight sm:text-6xl lg:text-[5.2rem]">
+                {lines.map((line, i) => (
+                  <span key={line.text} className="block overflow-hidden">
+                    <motion.span
+                      className={`block ${line.mute ? 'text-white/45' : 'text-white'}`}
+                      initial={reduce ? false : { y: '112%' }}
+                      animate={{ y: '0%' }}
+                      transition={{ duration: 0.95, delay: 0.08 + i * 0.1, ease: EASE }}
+                    >
+                      {line.text}
+                    </motion.span>
+                  </span>
+                ))}
+              </h1>
+            </>
+          )}
         </div>
 
         <div className="relative h-[340px] sm:h-[460px] lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:h-[680px]">
